@@ -730,7 +730,7 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
 @keyframes wIn{to{opacity:1;transform:none;filter:none}}
 .tchip{display:inline-block;width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;box-shadow:0 .06em .18em rgba(31,36,48,.18);background:#1a1f29 center/cover}
 .proc p{font-size:calc(var(--pfs)*.27);font-weight:400;color:var(--mute);margin:calc(var(--pfs)*.42) 0 0;opacity:0;transform:translateY(8px)}
-.proc .pill{margin-top:calc(var(--pfs)*.38);height:calc(var(--pfs)*.64);font-size:calc(var(--pfs)*.25);padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);opacity:0;transform:translateY(8px)}
+.proc .pill{margin-top:calc(var(--pfs)*.6);height:calc(var(--pfs)*.64);font-size:calc(var(--pfs)*.25);padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);opacity:0;transform:translateY(8px)}
 .proc.on p{animation:fUp .5s cubic-bezier(.33,1,.68,1) .7s forwards}.proc.on .pill{animation:fUp .5s cubic-bezier(.33,1,.68,1) .85s forwards}
 @keyframes fUp{to{opacity:1;transform:none}}
 .tcards{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -1150,9 +1150,9 @@ home:function(){var en=L=="en",nm="Duarte Nunes";
  return '<div class="tw-wrap"><section id="story" aria-label="'+T("Início","Home")+'"><header class="tw-hero"><div class="hl" role="heading" aria-level="1" aria-label="Duarte Nunes"><div class="row" aria-hidden="true">'
  +nm.split("").map(function(c){return '<span class="hc"><b>'+(c==" "?"&nbsp;":c)+"</b></span>"}).join("")+PXI.map(function(r){return '<span class="pi">'+pxSvg(r)+"</span>"}).join("")
  +'</div></div><div class="plane" id="plane" aria-hidden="true">'+PLANE+"</div></header>"
- +'<div class="stg"><div class="proc" id="proc"><h2>'+twPal(en?[["From",1],["database"]]:[["Da",1],["base"],["de"],["dados"]],0)+' <span class="tchip pw" style="--i:'+(en?2:4)+";background-image:url("+twImg("monitor")+')" aria-hidden="true"></span> '
+ +'<div class="stg"><div class="proc" id="proc"><h2>'+twPal(en?[["From",1],["database"]]:[["Da",1],["base"],["de"],["dados"]],0)+" "
  +twPal(en?[["to",1],["screen"]]:[["ao",1],["ecrã"]],en?3:5)+"<br>"+twPal(en?[["built"],["through",1],["real"],["process"]]:[["feito"],["com",1],["processo"],["real"]],en?5:7)+"</h2>"
- +"<p>"+T("Aplicações de gestão, APIs e automatizações que funcionam.","Management apps, APIs and automations that actually work.")+'</p><button class="pill" data-go="projetos"><span>'+T("Ver projetos","See projects")+"</span>"+SETA+"</button></div>"
+ +'<button class="pill" data-go="projetos"><span>'+T("Ver projetos","See projects")+"</span>"+SETA+"</button></div>"
  +'<div class="tcards" id="cards" role="group" aria-label="'+T("Atalhos","Shortcuts")+'">'+twCards()+"</div>"
  +'<div class="sky" id="sky"><section class="stage" id="stage"><canvas id="gl" aria-label="'+T("Escritório 3D interativo do Duarte: computador, estante, quadro e caderno levam às secções do site.","Duarte's interactive 3D office: the computer, shelf, board and notebook lead to the site's sections.")+'" role="img"></canvas><div class="alt" aria-hidden="true">'+OBJ+'</div><div class="hsl" id="hsl"></div></section>'
  +'<p class="sw tl">'+twSky(en?[["My",1,0],["workspace",0,.12]]:[["O",1,0],["meu",1,.12],["escritório",0,.24]])+'</p><p class="sw br">'+twSky(en?[["Where",1,.45],["projects",0,.57],["take",1,.69],["shape",0,.81]]:[["Onde",1,.45],["os",0,.57],["projetos",0,.69],["ganham",1,.81],["forma",0,.93]])+"</p></div>"
