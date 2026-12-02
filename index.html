@@ -823,6 +823,116 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
 .tchat span+span{justify-self:end;background:#1F2430;color:#F1ECEA;border-radius:.9em;border-bottom-right-radius:.25em}
 .tw-static .tcard{pointer-events:auto}
 
+/* =========================================================
+   LIQUID GLASS: barra, janelas, menus, botoes e cartoes em vidro
+   Tudo se ajusta nos tokens --gl-*. O reflexo segue o rato: o JS escreve --lx/--ly
+   no elemento por baixo do cursor e poe-lhe a classe .lqh
+   ========================================================= */
+:root{
+ --gl-blur:22px;--gl-sat:190%;
+ --gl-bg:rgba(250,247,245,.34);      /* vidro fino: barra, botoes, pilulas */
+ --gl-bg2:rgba(250,247,245,.6);      /* vidro de leitura: janelas com texto */
+ --gl-tint:rgba(255,255,255,.26);    /* faixas dentro do vidro (barras de titulo) */
+ --gl-hl:rgba(255,255,255,.42);      /* brilho do topo */
+ --gl-rim:rgba(255,255,255,.95);--gl-rim2:rgba(255,255,255,.22);  /* contorno luminoso */
+ --gl-edge:rgba(255,255,255,.55);
+ --gl-in:rgba(255,255,255,.75);--gl-low:rgba(31,36,48,.1);        /* luz interior em cima, sombra em baixo */
+ --gl-sh:0 30px 60px -28px rgba(31,36,48,.34),0 10px 24px -14px rgba(31,36,48,.2);
+ --gl-shine:rgba(255,255,255,.6);    /* luz que segue o rato */
+ --gl-blob:.5;--tca:58%;--tcb:36%;  /* manchas de cor atras dos cartoes; opacidade da cor dos cartoes */
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --gl-bg:rgba(30,33,44,.4);--gl-bg2:rgba(20,22,30,.68);--gl-tint:rgba(255,255,255,.04);--gl-hl:rgba(255,255,255,.07);
+ --gl-rim:rgba(255,255,255,.45);--gl-rim2:rgba(255,255,255,.05);--gl-edge:rgba(255,255,255,.12);--gl-in:rgba(255,255,255,.16);--gl-low:rgba(0,0,0,.4);
+ --gl-sh:0 34px 70px -26px rgba(0,0,0,.75),0 10px 24px -14px rgba(0,0,0,.55);--gl-shine:rgba(186,217,230,.2);--gl-blob:.14;--tca:86%;--tcb:74%}}
+:root[data-theme="dark"],body.dark-nav header.bar{
+ --gl-bg:rgba(30,33,44,.4);--gl-bg2:rgba(20,22,30,.68);--gl-tint:rgba(255,255,255,.04);--gl-hl:rgba(255,255,255,.07);
+ --gl-rim:rgba(255,255,255,.45);--gl-rim2:rgba(255,255,255,.05);--gl-edge:rgba(255,255,255,.12);--gl-in:rgba(255,255,255,.16);--gl-low:rgba(0,0,0,.4);
+ --gl-sh:0 34px 70px -26px rgba(0,0,0,.75),0 10px 24px -14px rgba(0,0,0,.55);--gl-shine:rgba(186,217,230,.2);--gl-blob:.14;--tca:86%;--tcb:74%}
+
+/* barra de topo: o desfoque passa para um pseudo-elemento, para o menu e o popup por cima poderem ter o seu proprio vidro */
+header.bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:var(--gl-edge)}
+header.bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in oklch,var(--bg) 52%,transparent);backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));box-shadow:inset 0 -1px 0 var(--gl-low)}
+body.tw header.bar::before{display:none}
+#cmdk{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in oklch,var(--bg) 30%,transparent)}
+#cmdk::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* vidro fino */
+nav.main,.chatb,.lapui,.chipst,.hs,.tbtn,.btn.o,.seg{background-color:var(--gl-bg);border-color:var(--gl-edge);background-image:linear-gradient(180deg,var(--gl-hl),transparent 55%);box-shadow:inset 0 1px 0 var(--gl-in),inset 0 -1px 0 var(--gl-low),0 12px 28px -16px rgba(31,36,48,.3)}
+nav.main,.chatb,.lapui,.tbtn,.btn.o,.seg{backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat))}
+.chipst{backdrop-filter:blur(12px) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(12px) saturate(var(--gl-sat))}
+nav.main{border:1px solid var(--gl-edge);padding:.25rem}
+.seg button[aria-pressed="true"]{background:var(--gl-bg2);box-shadow:inset 0 1px 0 var(--gl-in),0 2px 8px -2px var(--gl-low)}
+.hs:hover,.hs.on{background-color:var(--acc);background-image:linear-gradient(180deg,rgba(255,255,255,.22),transparent 60%)}
+.tbtn[aria-pressed="true"]{background-color:var(--ink);background-image:linear-gradient(180deg,rgba(255,255,255,.2),transparent 60%)}
+body.tw header.bar .tbtn{background-color:var(--gl-bg);border-color:var(--gl-edge)}
+#cForm .tbtn{background-color:var(--acc);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* vidro de leitura: janelas e menus com texto */
+.pop,#chat,.kbox,#appwin,#toast{background-color:var(--gl-bg2);background-image:linear-gradient(180deg,var(--gl-hl),transparent 38%);border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-in),inset 0 -1px 0 var(--gl-low),var(--gl-sh);backdrop-filter:blur(calc(var(--gl-blur)*1.4)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(calc(var(--gl-blur)*1.4)) saturate(var(--gl-sat))}
+#toast{color:var(--ink);border-radius:99px;padding:.65rem 1.15rem}
+.pop{animation:lqIn .38s var(--ease)}
+@keyframes lqIn{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+:is(#chat,.kbox,#appwin) .tbar,.kft{background:var(--gl-tint);border-color:var(--gl-edge)}
+:is(#chat,.kbox,#appwin) .kin,:is(#chat,.kbox,#appwin) .chd,.csug{border-color:var(--gl-edge)}
+.csug button,.lapui .tsug button{background:var(--gl-tint);border-color:var(--gl-edge);backdrop-filter:none}
+#kList [aria-selected="true"]{background:var(--gl-tint);box-shadow:inset 0 0 0 1px var(--gl-edge),inset 0 1px 0 var(--gl-in)}
+.cm.bot .bb{background:color-mix(in oklch,var(--surf) 70%,transparent);border-color:var(--gl-edge)}
+
+/* terminal: vidro escuro nos dois temas */
+#term{background-color:rgba(13,15,22,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.07),transparent 30%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -30px rgba(5,8,16,.75);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);--gl-rim:rgba(255,255,255,.4);--gl-rim2:rgba(255,255,255,.04);--gl-shine:rgba(143,180,255,.16)}
+#term .tbar{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+#term form{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.08)}
+#term .tsug{border-color:rgba(255,255,255,.08)}
+#term .tsug button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+
+/* janelas das paginas: sem desfoque (o fundo e liso), mas com brilho e contorno de vidro */
+.win{position:relative;isolation:isolate;background-image:linear-gradient(180deg,var(--gl-hl),transparent 40%);box-shadow:inset 0 1px 0 var(--gl-in),var(--gl-sh)}
+
+/* contorno luminoso: mais forte em cima a esquerda e onde esta o rato */
+.win::before,.pop::before,.chatb::before,.lapui::before,#toast::before,nav.main::before,.tcard::before{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(140px circle at var(--lx,-200px) var(--ly,-200px),var(--gl-rim),transparent 70%),linear-gradient(150deg,var(--gl-rim) 0%,var(--gl-rim2) 26%,transparent 50%,var(--gl-rim2) 76%,var(--gl-rim) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* luz interior que segue o rato (atras do texto) */
+.pop,.chatb,.lapui,#toast,nav.main,.pill,.tbtn,.chipst{isolation:isolate}
+.pill,.chipst{position:relative}
+.win::after,.pop::after,.chatb::after,.lapui::after,#toast::after,nav.main::after,.btn::after,.pill::after,.tbtn::after,.tcard .tin::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--lx,50%) var(--ly,0%),var(--gl-shine),transparent 65%);opacity:0;transition:opacity .45s var(--ease)}
+.btn,.pill,.tbtn{isolation:isolate}
+.btn::after,.pill::after,.tbtn::after{background:radial-gradient(120px circle at var(--lx,50%) var(--ly,0%),rgba(255,255,255,.35),transparent 70%)}
+.lqh::after,.tcard.lqh .tin::before{opacity:1}
+
+/* botoes principais: gel com brilho em cima */
+.btn:not(.o),.pill{background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.22),0 10px 22px -12px var(--sh)}
+.btn:not(.o):hover,.pill:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.22),0 16px 30px -14px var(--sh)}
+.btn.o:hover,.tbtn:hover,.chatb:hover{background-color:color-mix(in srgb,var(--gl-bg2) 100%,transparent)}
+
+/* cartoes do Inicio em vidro: a cor de cada cartao fica translucida e desfoca o que esta atras */
+.stg::before{content:"";position:absolute;inset:-5%;z-index:0;pointer-events:none;opacity:var(--gl-blob);background:radial-gradient(28% 34% at 20% 32%,var(--peach),transparent 70%),radial-gradient(30% 34% at 80% 66%,var(--ice),transparent 70%),radial-gradient(24% 30% at 68% 18%,var(--lav),transparent 70%),radial-gradient(22% 26% at 34% 80%,var(--sand),transparent 70%)}
+.tcard{background:linear-gradient(160deg,color-mix(in srgb,var(--c1,#C0C9D9) var(--tca),transparent),color-mix(in srgb,var(--c2,#ECDCD3) var(--tcb),transparent));backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);box-shadow:0 calc(var(--cw)*.04px) calc(var(--cw)*.12px) rgba(31,36,48,.2),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(31,36,48,.08);--gl-shine:rgba(255,255,255,.55)}
+.tcard.dk{--tca:80%;--tcb:72%;--gl-rim:rgba(255,255,255,.45);--gl-rim2:rgba(255,255,255,.05);--gl-shine:rgba(143,180,255,.18);box-shadow:0 calc(var(--cw)*.04px) calc(var(--cw)*.12px) rgba(18,20,27,.35),inset 0 1px 0 rgba(255,255,255,.16)}
+.tcard::after{background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 38%)}
+.tcard .tin{isolation:isolate}
+.tcard .tin::before{border-radius:calc(var(--cw)*.075px)}
+
+/* distorcao do vidro (so Chrome/Edge com rato; o JS poe a classe .lqd) */
+html.lqd nav.main,html.lqd .pop,html.lqd .kbox,html.lqd #chat,html.lqd .chatb,html.lqd .lapui{backdrop-filter:url(#lqd) blur(calc(var(--gl-blur)*.8)) saturate(var(--gl-sat))}
+
+/* telemovel: menos desfoque e vidro mais opaco (mais leve e mais legivel) */
+@media(max-width:760px),(pointer:coarse){
+ :root{--gl-blur:14px;--tca:86%;--tcb:70%}
+ header.bar::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .tcard{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .tbtn,.btn.o,.seg{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* browsers sem backdrop-filter: vidro quase opaco para o texto se ler sempre */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--gl-bg:var(--surf);--gl-bg2:var(--surf);--tca:100%;--tcb:100%}
+ header.bar::before{background:var(--bg)}
+ #term{background-color:oklch(13% .015 262)}
+}
+/* poupanca de energia / sem transparencias pedidas pelo sistema */
+@media (prefers-reduced-transparency:reduce){
+ :root{--gl-bg:var(--surf);--gl-bg2:var(--surf);--tca:100%;--tcb:100%}
+}
+
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
  .rv{opacity:1;transform:none}#ring{display:none}#pt{display:none}
@@ -892,6 +1002,8 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
  <ul id="kList" role="listbox" aria-label="Resultados"></ul><div class="kft" aria-hidden="true"><span>↑↓ navegar</span><span>⏎ abrir</span><span>1–5 secções</span></div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<!-- distorcao do vidro liquido (usada so no Chrome/Edge, ver html.lqd no CSS) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lqd" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="11" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 
 <script src="three.min.js"></script>
@@ -1612,7 +1724,7 @@ function twCards(){var en=L=="en",pj=function(id){return P.find(function(p){retu
  {k:"github.com",t:"GitHub",v:'<div class="tgh">'+ic("gh")+"</div>",a:'data-tw="gh"',bg:"linear-gradient(160deg,#1F2430,#2E3546)",dk:1},
  {k:"Ctrl + K",t:T("Procurar","Search"),v:'<div class="tkk"><kbd>Ctrl</kbd><kbd>K</kbd></div>',a:'data-tw="k"',bg:"linear-gradient(160deg,#BAD9E6,#C0C9D9)"},
  {k:T("Sem IA","No AI"),t:T("Assistente","Assistant"),v:'<div class="tchat"><span>'+T("Que projetos tens?","Your projects?")+"</span><span>"+T("Tenho 4. Queres ver?","I have 4. Want to see?")+"</span></div>",a:'data-tw="chat"',bg:"linear-gradient(160deg,#EFCEBE,#F6E3D8)"}];
- return C.map(function(c){return '<div class="tcard'+(c.dk?" dk":"")+'" role="button" tabindex="-1" '+c.a+' aria-label="'+esc(ab(c.t))+'" style="background:'+c.bg+'"><div class="tin"><span class="tk">'+c.k+'</span><div class="tv">'+c.v+'</div><b class="tt">'+c.t+'</b><span class="tgo">'+ab()+SETA+"</span></div></div>"}).join("")}
+ return C.map(function(c){return '<div class="tcard'+(c.dk?" dk":"")+'" role="button" tabindex="-1" '+c.a+' aria-label="'+esc(ab(c.t))+'" style="'+(function(m){return "--c1:"+m[0]+";--c2:"+(m[1]||m[0])})(c.bg.match(/#[0-9a-f]{6}/gi))+'"><div class="tin"><span class="tk">'+c.k+'</span><div class="tv">'+c.v+'</div><b class="tt">'+c.t+'</b><span class="tgo">'+ab()+SETA+"</span></div></div>"}).join("")}
 
 /* =========================================================
    ESCRITORIO 3D (three.js)
@@ -1965,6 +2077,17 @@ function fim(){var B=document.getElementById("boot");tom(1400,.45,"sine",.03,60)
 /* codigo konami: modo retro */
 (function(){var seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],i=0;
  document.addEventListener("keydown",function(e){i=e.key==seq[i]?i+1:(e.key==seq[0]?1:0);if(i==seq.length){i=0;document.body.classList.toggle("retro");G.matrix=Date.now()+10000;toast(T("Modo retro "+(document.body.classList.contains("retro")?"ligado":"desligado")+".","Retro mode "+(document.body.classList.contains("retro")?"on":"off")+"."));snd.boot()}})})();
+
+/* LIQUID GLASS: reflexo que segue o rato (so com rato e sem movimento reduzido) e distorcao no Chrome/Edge */
+(function(){var fino=matchMedia("(hover:hover) and (pointer:fine)").matches;
+ if(fino&&navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chromium/.test(b.brand)}))document.documentElement.classList.add("lqd");
+ if(!fino||calmo())return;
+ var SEL=".win,.pop,.chatb,.lapui,#toast,nav.main,.btn,.pill,.tbtn,.chipst,.tcard",el=null,x=0,y=0,q=0;
+ function pinta(){q=0;if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty("--lx",(x-r.left).toFixed(1)+"px");el.style.setProperty("--ly",(y-r.top).toFixed(1)+"px")}
+ document.addEventListener("pointermove",function(e){var t=e.target&&e.target.closest?e.target.closest(SEL):null;
+  if(t!==el){if(el)el.classList.remove("lqh");el=t;if(el)el.classList.add("lqh")}
+  if(el){x=e.clientX;y=e.clientY;if(!q)q=requestAnimationFrame(pinta)}},{passive:true});
+ document.documentElement.addEventListener("pointerleave",function(){if(el)el.classList.remove("lqh");el=null})})();
 
 /* =========================================================
    ARRANQUE: comeca sempre no inicio, no topo
