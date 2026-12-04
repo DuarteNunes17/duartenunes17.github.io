@@ -703,7 +703,7 @@ body.tw header.bar .tbtn{background:transparent;border-color:color-mix(in oklch,
 body.dark-nav header.bar{--ink:#F1ECEA;--mute:#8C8F9A;--bg:#12141B;--line:#2C303C;--surf:#1A1D26}
 body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:#F1ECEA;--mute:#8C8F9A}
 .tw-wrap{position:relative}
-#story{position:relative;height:1600vh}
+#story{position:relative;height:1450vh}
 .tw-hero{position:absolute;top:0;left:0;right:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
 .hl{position:absolute;left:0;right:0;top:41%;height:0;font-size:var(--hfs);font-weight:560;letter-spacing:-.035em;line-height:1;color:var(--ink);margin:0}
 .hl .row{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
@@ -721,7 +721,7 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
 @keyframes piEat{0%{transform:none;filter:brightness(1);opacity:1}45%{transform:scale(1.25,.16) rotate(-28deg);filter:brightness(0)}100%{transform:scale(1.25,.16) rotate(-90deg);filter:brightness(0);opacity:0}}
 .plane{position:absolute;left:0;top:0;width:calc(var(--u)*62px);height:calc(var(--u)*62px);margin:calc(var(--u)*-31px) 0 0 calc(var(--u)*-31px);opacity:0;will-change:transform}
 .plane svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(31,36,48,.18))}
-.stg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.stg{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--bg)}
 .proc{position:absolute;left:0;right:0;top:20%;z-index:4;text-align:center;padding:0 16px;opacity:0}
 .proc h2{font-size:var(--pfs);font-weight:500;line-height:1.12;letter-spacing:-.03em;margin:0;color:var(--ink)}
 .proc .pw,.sw .pw{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px)}
@@ -730,7 +730,7 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
 @keyframes wIn{to{opacity:1;transform:none;filter:none}}
 .tchip{display:inline-block;width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;box-shadow:0 .06em .18em rgba(31,36,48,.18);background:#1a1f29 center/cover}
 .proc p{font-size:calc(var(--pfs)*.27);font-weight:400;color:var(--mute);margin:calc(var(--pfs)*.42) 0 0;opacity:0;transform:translateY(8px)}
-.proc .pill{margin-top:calc(var(--pfs)*.6);height:calc(var(--pfs)*.64);font-size:calc(var(--pfs)*.25);padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);opacity:0;transform:translateY(8px)}
+.proc .pill{margin-top:calc(var(--pfs)*.6);height:max(42px,calc(var(--pfs)*.64));font-size:max(15px,calc(var(--pfs)*.25));padding:0 max(14px,calc(var(--pfs)*.28)) 0 max(18px,calc(var(--pfs)*.32));border-radius:max(12px,calc(var(--pfs)*.2));opacity:0;transform:translateY(8px)}
 .proc.on p{animation:fUp .5s cubic-bezier(.33,1,.68,1) .7s forwards}.proc.on .pill{animation:fUp .5s cubic-bezier(.33,1,.68,1) .85s forwards}
 @keyframes fUp{to{opacity:1;transform:none}}
 .tcards{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -746,8 +746,8 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
 .sw.br{right:calc(var(--n)*40px);bottom:calc(var(--n)*46px);text-align:right}
 .sky.full .sw .pw{animation:wIn .6s cubic-bezier(.33,1,.68,1) forwards;animation-delay:var(--d)}
 .black{position:absolute;inset:0;z-index:8;background:var(--dark);opacity:0;pointer-events:none}
-#mani{position:relative;height:950vh;background:var(--dark);color:#F1ECEA}
-.mstg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#mani{position:relative;height:950vh;margin-top:-50vh;background:var(--dark);color:#F1ECEA}
+.mstg{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .track{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:calc(var(--mfs)*.32);white-space:nowrap;font-size:var(--mfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;will-change:transform}
 .mw{display:inline-block;flex:none}.mw.g{color:#7E8190}
 .mw .c{display:inline-block;opacity:0;transform:translateY(.55em) rotate(14deg);transform-origin:0 100%}
@@ -769,7 +769,7 @@ body.tw #ft{background:var(--dark);color:#8C8F9A;border-top-color:#2C303C;--ink:
 .spark{flex:none;width:.34em;height:.34em;color:#F4E3D3}
 .spacer{flex:none;width:30vw;height:1px}
 /* movimento reduzido: sem alturas gigantes, tudo visivel */
-.tw-static #story,.tw-static #mani{height:auto}
+.tw-static #story,.tw-static #mani{height:auto;margin-top:0}
 .tw-static .tw-hero{position:relative;height:60vh}
 .tw-static .stg{position:relative;height:auto;overflow:visible;padding-bottom:3rem}
 .tw-static .proc{position:relative;top:auto;opacity:1;padding-top:1rem}
@@ -932,6 +932,30 @@ html.lqd nav.main,html.lqd .pop,html.lqd .kbox,html.lqd #chat,html.lqd .chatb,ht
 @media (prefers-reduced-transparency:reduce){
  :root{--gl-bg:var(--surf);--gl-bg2:var(--surf);--tca:100%;--tcb:100%}
 }
+
+/* =========================================================
+   TODOS OS TAMANHOS DE ECRA
+   Entre 761 e 1260 px (tablets, portateis pequenos) a barra de topo nao cabia e o tablet
+   afastava o zoom da pagina toda. Agora encolhe por passos, sempre dentro do ecra.
+   ========================================================= */
+body{overflow-x:clip}                                  /* nada pode alargar a pagina para os lados */
+img,svg,video,canvas{max-width:100%}
+.tbtn .ic{width:1.1rem;height:1.1rem}
+@media(min-width:761px) and (max-width:1260px){.clock{display:none}}
+@media(min-width:761px) and (max-width:1120px){.hpill{display:none}}
+@media(min-width:761px) and (max-width:1000px){.brand .pth{display:none}header.bar .w{gap:.5rem}.tools{gap:.25rem}}
+@media(min-width:761px) and (max-width:880px){nav.main{gap:0}nav.main button{padding:.45rem .55rem;font-size:.875rem}}
+/* tablets e ecras tateis: alvos de toque com pelo menos 44 px */
+@media(pointer:coarse){.tbtn{width:2.75rem;height:2.75rem}nav.main button{min-height:2.75rem}.chip,.pchip,.tsug button,.csug button{min-height:2.5rem}}
+@media(pointer:coarse) and (min-width:761px) and (max-width:880px){.tools{gap:.2rem}.tbtn{width:2.6rem;height:2.6rem}}
+/* telemovel deitado e ecras baixos: barra mais fina, botao do titulo legivel */
+@media(max-height:500px) and (orientation:landscape){
+ header.bar .w{min-height:3rem}
+ .proc{top:24%}
+ #chat{height:calc(100svh - 1.5rem)}#term{height:calc(100svh - 1.5rem)}
+}
+/* ecras muito grandes: o conteudo das paginas nao fica perdido no meio */
+@media(min-width:1800px){.w{max-width:84rem}}
 
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -1701,7 +1725,7 @@ function twLoop(now){if(!TW.on)return;requestAnimationFrame(twLoop);var dt=Math.
  G.off2=sk<=.001;if(sk>.001&&!TW.lit){TW.lit=true;G.t0=performance.now()}
  var full=sk>=.999;if(full!=TW.full){TW.full=full;sky.classList.toggle("full",full)}
  var yw=seg(p,.74,.88);G.syaw=(-10+20*yw)*Math.PI/180*(sk>0?1:0);G.sbob=Math.sin(now/1000*1.6)*.008*sk;
- var q=Math.pow(seg(p,.88,.97),1.6)*cl((sk-.9)/.1,0,1);G.poiK="projetos";G.pa=null;G.pe=Math.min(1,q*1.12);
+ var q=Math.pow(seg(p,.87,.955),1.6)*cl((sk-.9)/.1,0,1);G.poiK="projetos";G.pa=null;G.pe=Math.min(1,q*1.12);
  document.getElementById("black").style.opacity=cl((q-.45)/.4,0,1);
  /* 4) manifesto */
  var mp=cl((sy-TW.mt)/(TW.mh-H),0,1),tr=document.getElementById("track"),tw2=tr.scrollWidth,x0=W*(TW.mob?.08:.06),x1=-(tw2-W*.9),tx=x0+(x1-x0)*mp;tr.style.transform="translate("+tx.toFixed(1)+"px,-50%)";
